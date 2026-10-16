@@ -155,7 +155,7 @@ definitions:
             wicket.id: ${cluster.id}.field
             /cluster.options:
               jcr:primaryType: frontend:pluginconfig
-              selectable.options: Secondary,Tertiary,Theme,Theme reversed
+              selectable.options: None,Secondary,Tertiary,Theme,Theme reversed
           /fullWidth:
             jcr:primaryType: frontend:plugin
             caption: Full-width background
