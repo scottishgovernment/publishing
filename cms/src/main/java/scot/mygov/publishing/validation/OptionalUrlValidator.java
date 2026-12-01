@@ -4,6 +4,8 @@ import org.apache.commons.lang3.StringUtils;
 import org.onehippo.cms.services.validation.api.ValidationContext;
 import org.onehippo.cms.services.validation.api.Validator;
 import org.onehippo.cms.services.validation.api.Violation;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -12,6 +14,8 @@ import java.util.Set;
 
 
 public class OptionalUrlValidator implements Validator<String> {
+
+    private static final Logger LOG = LoggerFactory.getLogger(OptionalUrlValidator.class);
 
     private static final Set<String> ALLOWED_SCHEMES = Set.of("http", "https", "ftp");
 
@@ -35,6 +39,7 @@ public class OptionalUrlValidator implements Validator<String> {
                     && host != null
                     && host.contains(".");
         } catch (URISyntaxException e) {
+            LOG.debug("Invalid URL: {}", value, e);
             return false;
         }
     }
