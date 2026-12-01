@@ -12,6 +12,8 @@ import javax.jcr.RepositoryException;
 import javax.jcr.Session;
 import javax.jcr.Value;
 
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
@@ -43,6 +45,48 @@ public class SlugMaintenanceListenerTest {
 
         // ASSERT
         verify(sut.slugLookups).removeLookup("/articles/who-we-are", "mygov", "global", "preview");
+    }
+
+    @Test
+    public void folderMoveRecognisedForAdminsEditorsAndAuthors() {
+        SlugMaintenanceListener sut = new SlugMaintenanceListener(mock(Session.class));
+
+        assertTrue(sut.isFolderMove(folderEvent("moveFolder", "threepane:folder-permissions:moveFolder")));
+        assertTrue(sut.isFolderMove(folderEvent("moveFolder", "threepane:folder-extended:moveFolder")));
+        assertTrue(sut.isFolderMove(folderEvent("moveFolder", "threepane:folder:moveFolder")));
+    }
+
+    @Test
+    public void folderCopyRecognisedForAdminsEditorsAndAuthors() {
+        SlugMaintenanceListener sut = new SlugMaintenanceListener(mock(Session.class));
+
+        assertTrue(sut.isFolderCopy(folderEvent("copyFolder", "threepane:folder-permissions:copyFolder")));
+        assertTrue(sut.isFolderCopy(folderEvent("copyFolder", "threepane:folder-extended:copyFolder")));
+        assertTrue(sut.isFolderCopy(folderEvent("copyFolder", "threepane:folder:copyFolder")));
+    }
+
+    @Test
+    public void folderRenameRecognisedForEditorsAndAuthors() {
+        SlugMaintenanceListener sut = new SlugMaintenanceListener(mock(Session.class));
+
+        assertTrue(sut.isFolderRename(folderEvent("rename", "embedded:folder-extended:rename")));
+        assertTrue(sut.isFolderRename(folderEvent("rename", "embedded:folder:rename")));
+    }
+
+    @Test
+    public void nonFolderInteractionsNotRecognised() {
+        SlugMaintenanceListener sut = new SlugMaintenanceListener(mock(Session.class));
+
+        assertFalse(sut.isFolderMove(folderEvent("moveFolder", "threepane:generic-gallery:moveFolder")));
+        assertFalse(sut.isFolderMove(folderEvent("copyFolder", "threepane:folder-extended:moveFolder")));
+        assertFalse(sut.isFolderRename(folderEvent("rename", "default:handle:rename")));
+    }
+
+    HippoWorkflowEvent folderEvent(String action, String interaction) {
+        HippoWorkflowEvent event = mock(HippoWorkflowEvent.class);
+        when(event.action()).thenReturn(action);
+        when(event.interaction()).thenReturn(interaction);
+        return event;
     }
 
     @Test

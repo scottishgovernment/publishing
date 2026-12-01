@@ -8,6 +8,7 @@ import scot.gov.publishing.sluglookup.SlugLookups;
 import scot.mygov.publishing.HippoUtils;
 
 import javax.jcr.*;
+import java.util.List;
 
 import static org.apache.commons.lang3.StringUtils.substringAfter;
 import static scot.mygov.publishing.eventlisteners.EventListerUtil.ensureRefreshFalse;
@@ -32,6 +33,8 @@ public class SlugMaintenanceListener {
     private static final String PREVIEW = "preview";
 
     private static final String LIVE = "live";
+
+    private static final List<String> FOLDER_WORKFLOWS = List.of("folder-permissions", "folder-extended", "folder");
 
     Session session;
 
@@ -176,27 +179,30 @@ public class SlugMaintenanceListener {
     }
 
     boolean isFolderRename(HippoWorkflowEvent event) {
-        if (!"rename".equals(event.action())) {
-            return false;
-        }
-
-        return "embedded:folder-extended:rename".equals(event.interaction());
+        return isFolderWorkflowInteraction(event, "embedded", "rename");
     }
 
     boolean isFolderMove(HippoWorkflowEvent event) {
-        if (!"moveFolder".equals(event.action())) {
-            return false;
-        }
-
-        return "threepane:folder-permissions:moveFolder".equals(event.interaction());
+        return isFolderWorkflowInteraction(event, "threepane", "moveFolder");
     }
 
     boolean isFolderCopy(HippoWorkflowEvent event) {
-        if (!"copyFolder".equals(event.action())) {
+        return isFolderWorkflowInteraction(event, "threepane", "copyFolder");
+    }
+
+    /**
+     * The interaction is of the form category:workflowName:action, where the workflow name depends on the
+     * privileges of the user performing the action (folder-permissions for admins, folder-extended for editors
+     * and folder for authors), so accept any of the folder workflows.
+     */
+    boolean isFolderWorkflowInteraction(HippoWorkflowEvent event, String category, String action) {
+        if (!action.equals(event.action())) {
             return false;
         }
 
-        return "threepane:folder-permissions:copyFolder".equals(event.interaction());
+        return FOLDER_WORKFLOWS.stream()
+                .map(workflow -> String.join(":", category, workflow, action))
+                .anyMatch(interaction -> interaction.equals(event.interaction()));
     }
 
     void updateLookupsInFolderForFolderRename(HippoWorkflowEvent event) throws RepositoryException {
