@@ -26,7 +26,15 @@
         return value && !!value.length;
     }
 
-    obj['gtm.whitelist'] = ['google', 'jsm', 'lcl'];
+    
+
+    // Expanded allowlist variables (supporting both allowlist keys for backward compatibility)
+
+    const allowlistValues = ["google", "gtes", "gtcs", "v", "c", "k", "u", "r", "d", "e", "aev", "f", "j", "jsm", "smm", "remm", "gas", "cid", "ctv", "dbg", "hid", "ed", "uv", "rc", "cl", "lcl", "fsl", "sdl", "evl", "hl", "jel", "tl", "ytl", "ce", "tg"];
+
+    obj['gtm.allowlist'] = allowlistValues;
+
+    obj['gtm.whitelist'] = allowlistValues;
 
     if (present(userType)) {
         obj.userType = userType;
@@ -73,4 +81,5 @@
     }
 
     window.dataLayer.push(obj);
+
 })();
