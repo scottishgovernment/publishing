@@ -2,19 +2,23 @@
 
 <@hst.webfile var="featureheadericonspath" path="/assets/images/icons/icons.stack.svg"/>
 
-<#macro renderFeatureHeader document removeMargin>
+<#macro renderFeatureHeader document removeMargin mainContent=false>
 
     <#-- If Feature Header options have been set -->
     <#if document.featureheader??>
         <#assign featureheader = document.featureheader />
         <#if !(featureheader.fullWidth!false)>
         <div class="ds_wrapper">
+        <#nested>
         </#if>
-            <header class="ds_feature-header<#if featureheader.backgroundColor?has_content><#if featureheader.fullWidth!false && removeMargin>  ds_!_margin-bottom--0</#if><#switch featureheader.backgroundColor?lower_case><#case 'secondary'>  ds_feature-header--background-secondary<#break><#case 'tertiary'>  ds_feature-header--background-tertiary<#break><#case 'theme'>  ds_feature-header--background-secondary<#break><#case 'theme reversed'>  ds_feature-header--background<#break></#switch></#if><#if featureheader.wideText?? && featureheader.wideText>  ds_feature-header--wide</#if><#if featureheader.fullWidth!false>  ds_feature-header--fullwidth</#if><#if !(featureheader.verticalAlign?has_content) || featureheader.verticalAlign == 'top'>  ds_feature-header--top</#if>">
+            <header class="ds_feature-header<#if featureheader.backgroundColor?has_content><#if (featureheader.fullWidth!false) && removeMargin>  ds_!_margin-bottom--0</#if><#switch featureheader.backgroundColor?lower_case><#case 'secondary'>  ds_feature-header--background-secondary<#break><#case 'tertiary'>  ds_feature-header--background-tertiary<#break><#case 'theme'>  ds_feature-header--background-secondary<#break><#case 'theme reversed'>  ds_feature-header--background<#break></#switch></#if><#if featureheader.wideText?? && featureheader.wideText>  ds_feature-header--wide</#if><#if featureheader.fullWidth!false>  ds_feature-header--fullwidth</#if><#if !(featureheader.verticalAlign?has_content) || featureheader.verticalAlign == 'top'>  ds_feature-header--top</#if>">
                 <#if featureheader.fullWidth!false>
                 <div class="ds_wrapper">
+                    <div class="ds_feature-header__breadcrumbs">
+                    <#nested>
+                    </div>
                 </#if>
-                <div class="ds_feature-header__primary">
+                <div class="ds_feature-header__primary" <#if mainContent>id="main-content"</#if>>
                     <h1 class="ds_feature-header__title"><#if document.title??>${document.title}</#if></h1>
 
                     <#if document.lastUpdatedDate??>
@@ -79,6 +83,9 @@
         </#if>
     <#else>
         <#-- Show standard feature header if no options have been set -->
+        <div class="ds_wrapper">
+        <#nested>
+        </div>
         <div class="ds_wrapper">
             <header class="ds_feature-header  ds_feature-header--wide">
                 <div class="ds_feature-header__primary">

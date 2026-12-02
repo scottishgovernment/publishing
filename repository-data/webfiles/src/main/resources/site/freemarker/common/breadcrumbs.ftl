@@ -6,7 +6,6 @@
 <#if breadcrumbs??>
 <@hst.messagesReplace escapeMessageXml=false bundle=variables variablePrefix="[[" variableSuffix="]]">
 <!--noindex-->
-<div class="ds_wrapper">
     <nav aria-label="Breadcrumb">
         <ol class="ds_breadcrumbs">
             <#list breadcrumbs as item>
@@ -27,7 +26,6 @@
             </li>
         </ol>
     </nav>
-</div>
 <!--endnoindex-->
 </@hst.messagesReplace>
 </#if>

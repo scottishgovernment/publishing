@@ -9,13 +9,13 @@
 
 <div class="cms-editable">
     <@hst.manageContent hippobean=document />
-    <@hst.include ref="breadcrumbs"/>
 
-
-    <main id="main-content">
+    <main>
 
         <div class="category-upper">
-            <@renderFeatureHeader document true />
+            <@renderFeatureHeader document true true>
+                <@hst.include ref="breadcrumbs"/>
+            </@renderFeatureHeader>
         </div>
 
         <div class="category-lower  ds_pre-footer-background">

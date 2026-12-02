@@ -11,10 +11,21 @@
 <div class="cms-editable">
     <@hst.manageContent hippobean=document />
 
-    <@hst.include ref="breadcrumbs"/>
-
+    <#assign constrain = true>
+    <#if document.featureheader??>
+        <#if document.featureheader.fullWidth?? && document.featureheader.fullWidth>
+            <@renderFeatureHeader document false true>
+                <@hst.include ref="breadcrumbs"/>
+            </@renderFeatureHeader>
+            <#assign constrain = false>
+        </#if>
+    <#else>
     <div class="ds_wrapper">
-        <main <@lang document/> id="main-content" class="ds_layout  ds_layout--article">
+        <@hst.include ref="breadcrumbs"/>
+    </div>
+    </#if>
+    <div class="ds_wrapper">
+        <main <@lang document/> <#if constrain>id="main-content"</#if> class="ds_layout  ds_layout--article">
 
             <#if document.sensitive?? && document.sensitive>
                 <!--noindex-->
@@ -23,10 +34,14 @@
             </#if>
 
             <#if document.featureheader??>
-                <div class="ds_layout__header"<#if document.featureheader.fullWidth?? && document.featureheader.fullWidth> style="grid-column: 1 / -1;"</#if>>
-                    <@renderFeatureHeader document false />
+                <#if constrain>
+                <div class="ds_layout__header">
+                    <@renderFeatureHeader document false>
+                        <@hst.include ref="breadcrumbs"/>
+                    </@renderFeatureHeader>
                     <@hst.include ref="stepbysteptopbar"/>
                 </div>
+                </#if>
             <#else>
                 <div class="ds_layout__header">
                     <header class="ds_page-header">

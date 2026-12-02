@@ -13,7 +13,9 @@
 <div class="cms-editable">
     <@hst.manageContent hippobean=document />
 
-    <@hst.include ref="breadcrumbs"/>
+    <div class="ds_wrapper">
+        <@hst.include ref="breadcrumbs"/>
+    </div>
 
     <div class="ds_wrapper">
         <main <@lang document/> id="main-content" class="ds_layout  mg_layout--manual-landing">
