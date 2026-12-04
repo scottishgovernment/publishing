@@ -1,0 +1,73 @@
+/content/documents/housing/administration/performance:
+  jcr:primaryType: hippostd:folder
+  jcr:mixinTypes: ['hippo:named', 'mix:versionable']
+  hippo:name: Performance
+  hippostd:foldertype: []
+  /analytics:
+    jcr:primaryType: hippostd:folder
+    jcr:mixinTypes: ['hippo:named']
+    hippo:name: Analytics
+    hippostd:foldertype: []
+    /dev:
+      jcr:primaryType: hippo:handle
+      jcr:mixinTypes: ['hippo:versionInfo', 'mix:referenceable']
+      /dev:
+        jcr:primaryType: publishing:analytics
+        jcr:mixinTypes: ['mix:referenceable']
+        hippo:availability: [live]
+        hippostd:state: published
+        hippostdpubwf:createdBy: admin
+        hippostdpubwf:creationDate: 2026-12-09T09:00:00Z
+        hippostdpubwf:lastModificationDate: 2026-12-09T09:00:00Z
+        hippostdpubwf:lastModifiedBy: admin
+        hippostdpubwf:publicationDate: 2026-12-09T09:00:00Z
+        hippotranslation:id: aee2215a-a9e8-4694-ab91-0102708c4c86
+        hippotranslation:locale: en_GB
+        publishing:auth: ''
+        publishing:containerid: GTM-5S47S9Z
+        publishing:env: '2'
+        publishing:notes: ''
+        publishing:plausibleAnalyticsDomains: [housing.service.gov.scot]
+    /live:
+      jcr:primaryType: hippo:handle
+      jcr:mixinTypes: ['hippo:versionInfo', 'mix:referenceable']
+      /live:
+        jcr:primaryType: publishing:analytics
+        jcr:mixinTypes: ['mix:referenceable']
+        hippo:availability: [live]
+        hippostd:state: published
+        hippostdpubwf:createdBy: admin
+        hippostdpubwf:creationDate: 2026-12-09T09:00:00Z
+        hippostdpubwf:lastModificationDate: 2026-12-09T09:00:00Z
+        hippostdpubwf:lastModifiedBy: admin
+        hippostdpubwf:publicationDate: 2026-12-09T09:00:00Z
+        hippotranslation:id: 62d6083b-6e45-4bf8-b84c-edec30d44b3e
+        hippotranslation:locale: en_GB
+        publishing:auth: ''
+        publishing:containerid: GTM-5S47S9Z
+        publishing:env: ''
+        publishing:notes: For live we do not include the env or auth in the url.
+        publishing:plausibleAnalyticsDomains: [housing.service.gov.scot]
+  /robots:
+    jcr:primaryType: hippo:handle
+    jcr:mixinTypes: ['mix:referenceable']
+    /robots:
+      jcr:primaryType: robotstxt:robotstxt
+      jcr:mixinTypes: ['mix:referenceable', 'mix:versionable']
+      hippo:availability: [live]
+      hippostd:state: published
+      hippostdpubwf:createdBy: admin
+      hippostdpubwf:creationDate: 2026-12-09T09:00:00Z
+      hippostdpubwf:lastModificationDate: 2026-12-09T09:00:00Z
+      hippostdpubwf:lastModifiedBy: admin
+      hippostdpubwf:publicationDate: 2026-12-09T09:00:00Z
+      robotstxt:sitemap: ['https://housing.service.gov.scot/sitemap.xml']
+      /robotstxt:section:
+        jcr:primaryType: robotstxt:section
+        robotstxt:disallow: []
+        robotstxt:useragent: '*'
+  /siteverification:
+    jcr:primaryType: hippostd:folder
+    jcr:mixinTypes: [ 'hippo:named', 'mix:versionable' ]
+    hippo:name: Site verification
+    hippostd:foldertype: [ new-siteverification-document ]

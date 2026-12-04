@@ -1,0 +1,38 @@
+/content/documents/housing/seo:
+  jcr:primaryType: hippostd:folder
+  jcr:mixinTypes: ['hippo:named']
+  hippo:name: SEO
+  hippostd:foldertype: [new-seo-document, new-seo-folder]
+  /home:
+    jcr:primaryType: hippo:handle
+    jcr:mixinTypes: ['hippo:versionInfo', 'mix:referenceable']
+    /home:
+      jcr:primaryType: publishing:seo
+      jcr:mixinTypes: ['mix:versionable']
+      hippo:availability: [preview]
+      hippostd:retainable: false
+      hippostd:state: unpublished
+      hippostdpubwf:createdBy: admin
+      hippostdpubwf:creationDate: 2026-12-09T09:00:00Z
+      hippostdpubwf:lastModificationDate: 2026-12-09T09:00:00Z
+      hippostdpubwf:lastModifiedBy: admin
+      hippotranslation:id: 8e0a07f9-4e85-4257-82a5-0e7a8637a3c6
+      hippotranslation:locale: en_GB
+      publishing:alt: ''
+      publishing:metaDescription: Housing
+      publishing:reportingtags: []
+      publishing:seoTitle: Housing
+      publishing:summary: Housing
+      publishing:title: Housing
+      /publishing:image:
+        jcr:primaryType: hippogallerypicker:imagelink
+        hippo:docbase: cafebabe-cafe-babe-cafe-babecafebabe
+        hippo:facets: []
+        hippo:modes: []
+        hippo:values: []
+      /publishing:cardImage:
+        jcr:primaryType: hippogallerypicker:imagelink
+        hippo:docbase: cafebabe-cafe-babe-cafe-babecafebabe
+        hippo:facets: []
+        hippo:modes: []
+        hippo:values: []
