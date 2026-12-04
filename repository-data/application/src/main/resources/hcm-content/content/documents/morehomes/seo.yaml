@@ -1,0 +1,38 @@
+/content/documents/morehomes/seo:
+  jcr:primaryType: hippostd:folder
+  jcr:mixinTypes: ['hippo:named']
+  hippo:name: SEO
+  hippostd:foldertype: [new-seo-document, new-seo-folder]
+  /home:
+    jcr:primaryType: hippo:handle
+    jcr:mixinTypes: ['hippo:versionInfo', 'mix:referenceable']
+    /home:
+      jcr:primaryType: publishing:seo
+      jcr:mixinTypes: ['mix:versionable']
+      hippo:availability: [preview]
+      hippostd:retainable: false
+      hippostd:state: unpublished
+      hippostdpubwf:createdBy: admin
+      hippostdpubwf:creationDate: 2026-12-09T09:00:00Z
+      hippostdpubwf:lastModificationDate: 2026-12-09T09:00:00Z
+      hippostdpubwf:lastModifiedBy: admin
+      hippotranslation:id: 8d1cf0a7-0879-46a1-bc52-9f5a95ffdcfd
+      hippotranslation:locale: en_GB
+      publishing:alt: ''
+      publishing:metaDescription: More Homes Scotland
+      publishing:reportingtags: []
+      publishing:seoTitle: More Homes Scotland
+      publishing:summary: More Homes Scotland
+      publishing:title: More Homes Scotland
+      /publishing:image:
+        jcr:primaryType: hippogallerypicker:imagelink
+        hippo:docbase: cafebabe-cafe-babe-cafe-babecafebabe
+        hippo:facets: []
+        hippo:modes: []
+        hippo:values: []
+      /publishing:cardImage:
+        jcr:primaryType: hippogallerypicker:imagelink
+        hippo:docbase: cafebabe-cafe-babe-cafe-babecafebabe
+        hippo:facets: []
+        hippo:modes: []
+        hippo:values: []
